@@ -25,20 +25,28 @@ export class AuthService {
 
     const user = await this.userRepository.findOne({
       where: { email },
-      select: { email: true, username: true, id: true, roles: true },
+      select: {
+        email: true,
+        username: true,
+        id: true,
+        roles: true,
+        password: true,
+      },
     });
 
     if (!user) {
       throw new UnauthorizedException('Invalid credentials');
     }
 
-    if (!bcrypt.compare(password, user.password)) {
+    if (!bcrypt.compareSync(password, user.password)) {
       throw new UnauthorizedException('Invalid credentials');
     }
 
+    const { password: _, ...restOfUserData } = user;
+
     return {
-      ...user,
-      token: this.getJwtToken({ id: user.id }),
+      ...restOfUserData,
+      token: this.getJwtToken({ id: restOfUserData.id }),
     };
   }
 
