@@ -101,6 +101,8 @@ export class EventController {
   }
 
   @Patch(':id')
+  @Auth()
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Actualizar un evento' })
   @ApiParam({
     name: 'id',
@@ -126,6 +128,8 @@ export class EventController {
   }
 
   @Delete(':id')
+  @Auth()
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Eliminar un evento' })
   @ApiParam({
     name: 'id',
