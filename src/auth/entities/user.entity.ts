@@ -1,8 +1,11 @@
+import { Event } from 'src/event/entities/event.entity';
 import {
   BeforeInsert,
   BeforeUpdate,
   Column,
   Entity,
+  ManyToMany,
+  OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import { Roles } from '../interfaces/roles.interface';
@@ -19,6 +22,12 @@ export class User {
   password: string;
   @Column('text', { array: true, default: [Roles.USER] })
   roles: string[];
+
+  @OneToMany(() => Event, (event) => event.organizer)
+  events: Event[];
+
+  @ManyToMany(() => Event, (event) => event.attendees)
+  attendedEvents: Event[];
 
   @BeforeInsert()
   checkFieldsBeforeInsert() {
